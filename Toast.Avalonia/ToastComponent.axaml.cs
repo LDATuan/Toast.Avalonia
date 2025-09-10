@@ -1,11 +1,11 @@
-using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Data;
 using Avalonia.Media.Transformation;
 
 namespace ToastAvalonia;
 
-public class ToastComponent : ContentControl
+internal partial class ToastComponent : UserControl
 {
     private bool _isActive;
 
@@ -19,60 +19,20 @@ public class ToastComponent : ContentControl
         private set => SetAndRaise(IsActiveProperty, ref _isActive, value);
     }
 
-    private string _title;
-    public static readonly DirectProperty<ToastComponent,string> TitleProperty = AvaloniaProperty.RegisterDirect<ToastComponent,string>(nameof(Title),
-        o => o.Title, (o, v) => o.Title = v);
-    
-    public string Title
-    {
-        get => _title;
-        set => SetAndRaise(TitleProperty, ref _title, value);
-    }
-
-    private string _description;
-    public static readonly DirectProperty<ToastComponent, string> DescriptionProperty = AvaloniaProperty.RegisterDirect<ToastComponent, string>(
-        nameof(Description),
-        o => o.Description, (o, v) => o.Description = v);
-    
-    public string Description
-    {
-        get => _description;
-        private set => SetAndRaise(DescriptionProperty, ref _description, value);
-    }
-    
-    private string _callBackButtonName;
-    public static readonly DirectProperty<ToastComponent, string> CallbackButtonName = AvaloniaProperty.RegisterDirect<ToastComponent, string>(
-        nameof(CallBackButtonName),
-        o => o.CallBackButtonName, (o, v) => o.CallBackButtonName = v);
-
-    public string CallBackButtonName
-    {
-        get => _callBackButtonName;
-        private set => SetAndRaise(CallbackButtonName, ref _callBackButtonName, value);
-    }
-    
-    private ICommand _callBackCommand;
-    public static readonly DirectProperty<ToastComponent, ICommand> CallBackCommandProperty = AvaloniaProperty.RegisterDirect<ToastComponent, ICommand>(
-        nameof(CallBackCommand),
-        o => o.CallBackCommand, (o, v) => o.CallBackCommand = v);
-
-    public ICommand CallBackCommand
-    {
-        get => _callBackCommand;
-        private set => SetAndRaise(CallBackCommandProperty, ref _callBackCommand, value);
-    }
-
-    public static readonly StyledProperty<int> DisplayIndexProperty = AvaloniaProperty.Register<ToastComponent, int>(
-        nameof(DisplayIndex));
+    private int _displayIndex;
+    public static readonly DirectProperty<ToastComponent,int> DisplayIndexProperty = AvaloniaProperty.RegisterDirect<ToastComponent,int>(
+        nameof(DisplayIndex), o => o.DisplayIndex, (o, v) => o.SetDisplayIndex(v), defaultBindingMode: BindingMode.TwoWay);
 
     public int DisplayIndex
     {
-        get => GetValue(DisplayIndexProperty);
-        private set
-        {
-            SetValue(DisplayIndexProperty, value); 
-            OnDisplayIndexChanged(value);
-        }
+        get => _displayIndex;
+        set => SetDisplayIndex(value);
+    }
+
+    private void SetDisplayIndex(int value)
+    {
+        SetAndRaise(DisplayIndexProperty, ref _displayIndex, value);
+        OnDisplayIndexChanged(_displayIndex);
     }
 
     private void OnDisplayIndexChanged(int index)
@@ -114,5 +74,6 @@ public class ToastComponent : ContentControl
 
     public ToastComponent()
     {
+        InitializeComponent();
     }
 }

@@ -1,49 +1,47 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:toast="clr-namespace:ToastAvalonia">
-  <ControlTheme x:Key="{x:Type toast:ToastComponent}"
-                TargetType="{x:Type toast:ToastComponent}">
-    <Styles>
-      <Style Selector="toast|ToastComponent">
-        <Setter Property="Opacity" Value="0" />
-        <Setter Property="RenderTransform" Value="translate(0px,30px)" />
-        <Setter Property="Transitions">
-          <Transitions>
-            <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.4" Easing="CubicEaseOut" />
-            <DoubleTransition Property="Opacity" Duration="0:0:0.4" Easing="CubicEaseOut" />
-          </Transitions>
-        </Setter>
-      </Style>
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:toast="clr-namespace:ToastAvalonia"
+             mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="250"
+             x:DataType="toast:ToastViewModel"
+             DisplayIndex="{Binding DisplayIndex, UpdateSourceTrigger=PropertyChanged}"
+             x:Class="ToastAvalonia.ToastComponent">
+  <UserControl.Styles>
+    <Style Selector="toast|ToastComponent">
+      <Setter Property="Opacity" Value="0" />
+      <Setter Property="RenderTransform" Value="translate(0px,30px)" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.4" Easing="CubicEaseOut" />
+          <DoubleTransition Property="Opacity" Duration="0:0:0.4" Easing="CubicEaseOut" />
+        </Transitions>
+      </Setter>
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="12,*" Width="320">
+    <Border Background="Transparent" />
+    <Border
+      Grid.Row="1"
+      Background="White"
+      BorderBrush="#E6E6E6"
+      BorderThickness="1"
+      CornerRadius="8"
+      Padding="10">
 
-    </Styles>
-    <Setter Property="Template">
-      <Grid RowDefinitions="12,*">
-        <Border Background="Transparent" />
-        <Border
-          Grid.Row="1"
-          Background="White"
-          BorderBrush="#E6E6E6"
-          BorderThickness="1"
-          CornerRadius="8"
-          Padding="10">
+      <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto">
 
-          <DockPanel>
-            <StackPanel DockPanel.Dock="Left" MinWidth="220">
-              <TextBlock Text="{TemplateBinding Title}"
-                         FontWeight="Bold"
-                         Margin="0,0,0,4" />
-              <TextBlock Text="{TemplateBinding Description}"
-                         Foreground="Gray" />
-            </StackPanel>
-
-            <Button Content="{TemplateBinding CallBackButtonName}"
-                    Command="{TemplateBinding CallBackCommand}"
-                    IsVisible="{TemplateBinding CallBackCommand, Converter={x:Static ObjectConverters.IsNotNull}}"
-                    Margin="12,0,0,0"
-                    />
-          </DockPanel>
-        </Border>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Title}"
+                   FontWeight="Bold" IsVisible="{Binding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                   Margin="0,0,0,4" />
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Description}"
+                   Foreground="Gray" />
+        <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Content="{Binding CallBackButtonName}"
+                Command="{Binding CallBackCommand}"
+                IsVisible="{Binding CallBackCommand, Converter={x:Static ObjectConverters.IsNotNull}}"
+                Margin="12,0,0,0" />
       </Grid>
-    </Setter>
-  </ControlTheme>
-</ResourceDictionary>
+
+    </Border>
+  </Grid>
+</UserControl>

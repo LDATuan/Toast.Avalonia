@@ -3,7 +3,7 @@ using Avalonia.Controls;
 
 namespace ToastAvalonia;
 
-public class ToastPanel : Panel
+internal class ToastPanel : Panel
 {
     protected override Size MeasureOverride(Size availableSize)
     {
