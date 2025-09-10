@@ -14,7 +14,6 @@
         <RepositoryUrl>https://github.com/LDATuan/Toast.Avalonia.git</RepositoryUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageIcon>icon.png</PackageIcon>
-        <GenerateDocumentationFile>True</GenerateDocumentationFile>
         <RepositoryType>Git</RepositoryType>
         <PackageTags>c-sharp xaml multi-platform gui control mvvm dialogs avalonia avaloniaui c-sharp-library</PackageTags>
         <RootNamespace>ToastAvalonia</RootNamespace>

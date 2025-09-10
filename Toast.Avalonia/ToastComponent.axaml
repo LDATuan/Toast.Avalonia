@@ -1,0 +1,49 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:toast="clr-namespace:ToastAvalonia">
+  <ControlTheme x:Key="{x:Type toast:ToastComponent}"
+                TargetType="{x:Type toast:ToastComponent}">
+    <Styles>
+      <Style Selector="toast|ToastComponent">
+        <Setter Property="Opacity" Value="0" />
+        <Setter Property="RenderTransform" Value="translate(0px,30px)" />
+        <Setter Property="Transitions">
+          <Transitions>
+            <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.4" Easing="CubicEaseOut" />
+            <DoubleTransition Property="Opacity" Duration="0:0:0.4" Easing="CubicEaseOut" />
+          </Transitions>
+        </Setter>
+      </Style>
+
+    </Styles>
+    <Setter Property="Template">
+      <Grid RowDefinitions="12,*">
+        <Border Background="Transparent" />
+        <Border
+          Grid.Row="1"
+          Background="White"
+          BorderBrush="#E6E6E6"
+          BorderThickness="1"
+          CornerRadius="8"
+          Padding="10">
+
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Left" MinWidth="220">
+              <TextBlock Text="{TemplateBinding Title}"
+                         FontWeight="Bold"
+                         Margin="0,0,0,4" />
+              <TextBlock Text="{TemplateBinding Description}"
+                         Foreground="Gray" />
+            </StackPanel>
+
+            <Button Content="{TemplateBinding CallBackButtonName}"
+                    Command="{TemplateBinding CallBackCommand}"
+                    IsVisible="{TemplateBinding CallBackCommand, Converter={x:Static ObjectConverters.IsNotNull}}"
+                    Margin="12,0,0,0"
+                    />
+          </DockPanel>
+        </Border>
+      </Grid>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

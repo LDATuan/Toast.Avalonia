@@ -1,4 +1,18 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- Add Resources Here -->
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:toast="clr-namespace:ToastAvalonia">
+  <ControlTheme x:Key="{x:Type toast:ToastContainer}" TargetType="{x:Type toast:ToastContainer}">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="toast:ToastContainer">
+          <ItemsPresenter>
+            <ItemsPresenter.ItemsPanel>
+              <ItemsPanelTemplate>
+                <toast:ToastPanel/>
+              </ItemsPanelTemplate>
+            </ItemsPresenter.ItemsPanel>
+          </ItemsPresenter>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+ 
 </ResourceDictionary>
