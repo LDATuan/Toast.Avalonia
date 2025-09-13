@@ -1,17 +1,9 @@
 using System.Windows.Input;
 
-namespace ToastAvalonia;
+namespace ToastAvalonia.ViewModels;
 
-internal class ToastViewModel : BindableBase
+internal class ToastViewModel : ToastViewModelBase
 {
-    private int _displayIndex;
-
-    public int DisplayIndex
-    {
-        get => _displayIndex;
-        set => SetField(ref _displayIndex, value);
-    }
-
     public string Title { get; }
     public string Description { get; }
     public string CallBackButtonName { get; } = "OK";
@@ -19,7 +11,6 @@ internal class ToastViewModel : BindableBase
 
     public ToastViewModel(string title, string description, CallBackCommandOption? callBackCommandOption)
     {
-        _displayIndex = -1;
         Title = title;
         Description = description;
         if (callBackCommandOption is null) return;

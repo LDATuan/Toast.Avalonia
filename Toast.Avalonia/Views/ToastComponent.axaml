@@ -2,13 +2,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:toast="clr-namespace:ToastAvalonia"
+             xmlns:viewModels="clr-namespace:ToastAvalonia.ViewModels"
+             xmlns:views="clr-namespace:ToastAvalonia.Views"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="250"
-             x:DataType="toast:ToastViewModel"
+             x:DataType="viewModels:ToastViewModel"
              DisplayIndex="{Binding DisplayIndex, UpdateSourceTrigger=PropertyChanged}"
-             x:Class="ToastAvalonia.ToastComponent">
+             x:Class="ToastAvalonia.Views.ToastComponent">
   <UserControl.Styles>
-    <Style Selector="toast|ToastComponent">
+    <Style Selector="views|ToastComponent">
       <Setter Property="Opacity" Value="0" />
       <Setter Property="RenderTransform" Value="translate(0px,30px)" />
       <Setter Property="Transitions">
@@ -41,7 +42,6 @@
                 IsVisible="{Binding CallBackCommand, Converter={x:Static ObjectConverters.IsNotNull}}"
                 Margin="12,0,0,0" />
       </Grid>
-
     </Border>
   </Grid>
 </UserControl>

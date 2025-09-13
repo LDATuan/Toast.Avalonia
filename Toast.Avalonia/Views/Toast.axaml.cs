@@ -7,8 +7,9 @@ using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Input;
 using Avalonia.LogicalTree;
+using ToastAvalonia.ViewModels;
 
-namespace ToastAvalonia;
+namespace ToastAvalonia.Views;
 
 public partial class Toast : UserControl
 {

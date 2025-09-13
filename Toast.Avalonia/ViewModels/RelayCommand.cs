@@ -2,7 +2,7 @@ using System;
 using System.Windows.Input;
 using ToastAvalonia.Utilities;
 
-namespace ToastAvalonia;
+namespace ToastAvalonia.ViewModels;
 
 internal class RelayCommand : ICommand
 {

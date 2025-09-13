@@ -6,6 +6,7 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Toast.Avalonia.Demo.Views.MainWindow"
         xmlns:toastAvalonia="clr-namespace:ToastAvalonia;assembly=Toast.Avalonia"
+        xmlns:views="clr-namespace:ToastAvalonia.Views;assembly=Toast.Avalonia"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="Toast.Avalonia.Demo">
@@ -19,7 +20,7 @@
   <Grid>
 
     <Button HorizontalAlignment="Center" Click="Button_OnClick">Show Toast</Button>
-    <toastAvalonia:Toast />
+    <views:Toast />
   </Grid>
 
 </Window>

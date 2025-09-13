@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 
-namespace ToastAvalonia;
+namespace ToastAvalonia.Views;
 
 internal class ToastPanel : Panel
 {

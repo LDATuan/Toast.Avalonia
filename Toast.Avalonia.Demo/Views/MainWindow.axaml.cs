@@ -13,6 +13,6 @@ public partial class MainWindow : Window
 
     private void Button_OnClick(object? sender, RoutedEventArgs e)
     {
-        ToastAvalonia.Toast.Show("Event has been created", $"Sunday, December {new Random().Next(1, 31)}");
+        ToastAvalonia.Views.Toast.Show("Event has been created", $"Sunday, December {new Random().Next(1, 31)}");
     }
 }

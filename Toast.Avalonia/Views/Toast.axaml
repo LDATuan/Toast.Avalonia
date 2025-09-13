@@ -2,9 +2,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:toast="clr-namespace:ToastAvalonia"
+             xmlns:viewModels="clr-namespace:ToastAvalonia.ViewModels"
+             xmlns:views="clr-namespace:ToastAvalonia.Views"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="250"
-             x:Class="ToastAvalonia.Toast">
+             x:Class="ToastAvalonia.Views.Toast">
   <Border
     HorizontalAlignment="Right"
     VerticalAlignment="Bottom"
@@ -12,17 +13,17 @@
     <ItemsControl x:Name="ItemsControlContainer"
                   PointerEntered="OnPointerEntered"
                   PointerExited="OnPointerExited"
-                  ItemsSource="{Binding ToastCollection, RelativeSource={RelativeSource AncestorType=toast:Toast}}">
+                  ItemsSource="{Binding ToastCollection, RelativeSource={RelativeSource AncestorType=views:Toast}}">
 
       <ItemsControl.ItemsPanel>
         <ItemsPanelTemplate>
-          <toast:ToastPanel />
+          <views:ToastPanel />
         </ItemsPanelTemplate>
       </ItemsControl.ItemsPanel>
 
       <ItemsControl.ItemTemplate>
-        <DataTemplate DataType="{x:Type toast:ToastViewModel}">
-          <toast:ToastComponent DataContext="{Binding}" />
+        <DataTemplate DataType="{x:Type viewModels:ToastViewModel}">
+          <views:ToastComponent DataContext="{Binding}" />
         </DataTemplate>
       </ItemsControl.ItemTemplate>
     </ItemsControl>

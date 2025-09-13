@@ -3,7 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Media.Transformation;
 
-namespace ToastAvalonia;
+namespace ToastAvalonia.Views;
 
 internal partial class ToastComponent : UserControl
 {
