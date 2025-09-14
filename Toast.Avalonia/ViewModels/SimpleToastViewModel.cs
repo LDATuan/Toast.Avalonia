@@ -2,14 +2,14 @@ using System.Windows.Input;
 
 namespace ToastAvalonia.ViewModels;
 
-internal class ToastViewModel : ToastViewModelBase
+internal class SimpleToastViewModel : ViewModelBase, IToastViewModel
 {
     public string Title { get; }
     public string Description { get; }
     public string CallBackButtonName { get; } = "OK";
     public ICommand? CallBackCommand { get; }
 
-    public ToastViewModel(string title, string description, CallBackCommandOption? callBackCommandOption)
+    public SimpleToastViewModel(string title, string description, CallBackCommandOption? callBackCommandOption)
     {
         Title = title;
         Description = description;

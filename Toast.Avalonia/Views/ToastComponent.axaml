@@ -2,16 +2,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:viewModels="clr-namespace:ToastAvalonia.ViewModels"
              xmlns:views="clr-namespace:ToastAvalonia.Views"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="250"
-             x:DataType="viewModels:ToastViewModel"
-             DisplayIndex="{Binding DisplayIndex, UpdateSourceTrigger=PropertyChanged}"
              x:Class="ToastAvalonia.Views.ToastComponent">
   <UserControl.Styles>
     <Style Selector="views|ToastComponent">
-      <Setter Property="Opacity" Value="0" />
-      <Setter Property="RenderTransform" Value="translate(0px,30px)" />
+      <Setter Property="Opacity" Value="0"/>
+      <Setter Property="RenderTransform" Value="translate(0px,12px)"/>
       <Setter Property="Transitions">
         <Transitions>
           <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.4" Easing="CubicEaseOut" />
@@ -20,28 +17,17 @@
       </Setter>
     </Style>
   </UserControl.Styles>
-  <Grid RowDefinitions="12,*" Width="320">
+  <Grid RowDefinitions="12,*">
     <Border Background="Transparent" />
-    <Border
-      Grid.Row="1"
-      Background="White"
-      BorderBrush="#E6E6E6"
-      BorderThickness="1"
-      CornerRadius="8"
-      Padding="10">
-
-      <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto">
-
-        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Title}"
-                   FontWeight="Bold" IsVisible="{Binding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                   Margin="0,0,0,4" />
-        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Description}"
-                   Foreground="Gray" />
-        <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Content="{Binding CallBackButtonName}"
-                Command="{Binding CallBackCommand}"
-                IsVisible="{Binding CallBackCommand, Converter={x:Static ObjectConverters.IsNotNull}}"
-                Margin="12,0,0,0" />
-      </Grid>
+    <Border Grid.Row="1" 
+            Background="{Binding $parent[views:ToastComponent].ToastBackGround}"
+            BorderBrush="#E6E6E6"
+            BorderThickness="1"
+            CornerRadius="8"
+            ClipToBounds="True"
+            Height="54"
+            Width="320">
+      <ContentPresenter Padding="10" Content="{Binding $parent[views:ToastComponent].ToastContent}" />
     </Border>
   </Grid>
 </UserControl>

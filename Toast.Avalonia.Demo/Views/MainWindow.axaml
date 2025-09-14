@@ -1,12 +1,13 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Toast.Avalonia.Demo.ViewModels"
+        xmlns:views="clr-namespace:Toast.Avalonia.Demo.Views"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Toast.Avalonia.Demo.Views.MainWindow"
         xmlns:toastAvalonia="clr-namespace:ToastAvalonia;assembly=Toast.Avalonia"
-        xmlns:views="clr-namespace:ToastAvalonia.Views;assembly=Toast.Avalonia"
+        xmlns:toastViews="clr-namespace:ToastAvalonia.Views;assembly=Toast.Avalonia"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="Toast.Avalonia.Demo">
@@ -18,9 +19,18 @@
     </Design.DataContext>
 
   <Grid>
-
-    <Button HorizontalAlignment="Center" Click="Button_OnClick">Show Toast</Button>
-    <views:Toast />
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+      <Button Click="Button_OnClick">Show Default Toast</Button>
+      <Button Click="CustomButton_OnClick">Show Custom Toast</Button>
+    </StackPanel>
+    
+    <toastViews:Toast>
+      <toastViews:Toast.ToastDataTemplate>
+        <DataTemplate DataType="{x:Type vm:CustomToastViewModel}">
+          <views:CustomToastViewProperties />
+        </DataTemplate>
+      </toastViews:Toast.ToastDataTemplate>
+    </toastViews:Toast>
   </Grid>
 
 </Window>

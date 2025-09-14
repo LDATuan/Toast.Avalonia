@@ -1,12 +1,22 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
+using Avalonia.Media;
 using Avalonia.Media.Transformation;
 
 namespace ToastAvalonia.Views;
 
 internal partial class ToastComponent : UserControl
 {
+    public static readonly StyledProperty<IBrush> ToastBackGroundProperty =
+        AvaloniaProperty.Register<ToastComponent, IBrush>(nameof(ToastBackGround));
+
+    public IBrush ToastBackGround
+    {
+        get => GetValue(ToastBackGroundProperty);
+        set => SetValue(ToastBackGroundProperty, value);
+    }
+
     private bool _isActive;
 
     public static readonly DirectProperty<ToastComponent, bool> IsActiveProperty = AvaloniaProperty.RegisterDirect<ToastComponent, bool>(
@@ -32,44 +42,55 @@ internal partial class ToastComponent : UserControl
     private void SetDisplayIndex(int value)
     {
         SetAndRaise(DisplayIndexProperty, ref _displayIndex, value);
-        OnDisplayIndexChanged(_displayIndex);
-    }
-
-    private void OnDisplayIndexChanged(int index)
-    {
-        UpdateTransform(index, false);
+        UpdateTransform(value, false);
     }
 
     public void OnParentHover(bool isHovered)
     {
-        UpdateTransform(DisplayIndex, isHovered);   
+        UpdateTransform(DisplayIndex, isHovered);
     }
-    
+
     private void UpdateTransform(int index, bool isHovered)
     {
-        if (index < 0)
+        if (VisualRoot is null) return;
+
+        if (isHovered)
         {
-            Opacity = 0;
-            RenderTransform = TransformOperations.Parse("translate(0px, 12px)");
+            var translateY = -index * 70;
+
+            Opacity = 1;
+            RenderTransform = TransformOperations.Parse($"translate(0px, {translateY}px) scale(1.0, 1.0)");
         }
         else
         {
-            if (isHovered)
-            {
-                var translateY = -index * 70;
-            
-                Opacity = 1;
-                RenderTransform = TransformOperations.Parse($"translate(0px, {translateY}px) scale(1.0, 1.0)");
-            }
-            else
-            {
-                var translateY = -index * 12;
-                var scale = (1 - index * 0.05).ToString().Replace(",", ".");
+            var translateY = -index * 12;
+            var scale = (1 - index * 0.05).ToString().Replace(",", ".");
 
-                Opacity = 1;
-                RenderTransform = TransformOperations.Parse($"translate(0px, {translateY}px) scale({scale}, {scale})");
-            }
+            Opacity = 1;
+            RenderTransform = TransformOperations.Parse($"translate(0px, {translateY}px) scale({scale}, {scale})");
         }
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        UpdateTransform(DisplayIndex, false);
+    }
+    
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        RenderTransform = TransformOperations.Parse("translate(0px, 12px))");
+        Opacity = 0;
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    public static readonly StyledProperty<Control?> ToastContentProperty =
+        AvaloniaProperty.Register<ToastComponent, Control?>(nameof(ToastContent));
+
+    public Control? ToastContent
+    {
+        get => GetValue(ToastContentProperty);
+        set => SetValue(ToastContentProperty, value);
     }
 
     public ToastComponent()

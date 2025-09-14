@@ -2,7 +2,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:viewModels="clr-namespace:ToastAvalonia.ViewModels"
              xmlns:views="clr-namespace:ToastAvalonia.Views"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="250"
              x:Class="ToastAvalonia.Views.Toast">
@@ -20,12 +19,6 @@
           <views:ToastPanel />
         </ItemsPanelTemplate>
       </ItemsControl.ItemsPanel>
-
-      <ItemsControl.ItemTemplate>
-        <DataTemplate DataType="{x:Type viewModels:ToastViewModel}">
-          <views:ToastComponent DataContext="{Binding}" />
-        </DataTemplate>
-      </ItemsControl.ItemTemplate>
     </ItemsControl>
   </Border>
 </UserControl>
