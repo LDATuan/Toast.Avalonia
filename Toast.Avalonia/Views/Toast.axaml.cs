@@ -1,14 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Collections.Specialized;
-using System.Linq;
+using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
-using Avalonia.LogicalTree;
 using ToastAvalonia.ViewModels;
 
 namespace ToastAvalonia.Views;
@@ -17,7 +14,7 @@ public partial class Toast : UserControl
 {
     private static Toast? _instance;
     internal ObservableCollection<IToastViewModel> ToastCollection { get; }
-    private List<ToastComponent> _toastComponents  = [];
+    private readonly List<ToastComponent> _toastComponents  = [];
 
     public Toast()
     {
@@ -50,11 +47,23 @@ public partial class Toast : UserControl
     
     private void UpdateOnHover(bool isHovered)
     {
-        foreach (var content in ItemsControlContainer.GetLogicalChildren().OfType<ContentPresenter>())
+        var height = _toastComponents[0].Bounds.Height;
+        if (isHovered)
         {
-            if (content.Child is ToastComponent toastComponent)
+            var offset = height;
+            for (var i = 1; i < _toastComponents.Count; i++)
             {
-                toastComponent.OnParentHover(isHovered);
+                _toastComponents[i].UpdateTransform(i, offset, isHovered);
+                offset += _toastComponents[i].Bounds.Height;
+            }
+        }
+        else
+        {
+            for (var i = 1; i < _toastComponents.Count; i++)
+            {
+                var offset = Math.Floor(-_toastComponents[i].Bounds.Height + height) + i * 12;
+
+                _toastComponents[i].UpdateTransform(i, offset, isHovered);
             }
         }
     }
@@ -70,12 +79,19 @@ public partial class Toast : UserControl
 
     private void OnToastDataTemplateLoaded(object sender, EventArgs e)
     {
-        if (sender is not ToastComponent toastComponent) return;
-        _toastComponents.Insert(0, toastComponent);
+        if (sender is not ToastComponent addedToastComponent) return;
+        _toastComponents.Insert(0, addedToastComponent);
+        addedToastComponent.GetToastHeightHandler += AddedToastComponentOnGetToastHeightHandler;
+    }
 
+    private void AddedToastComponentOnGetToastHeightHandler(object sender, double height)
+    {
         for (var i = 1; i < _toastComponents.Count; i++)
-            _toastComponents[i].DisplayIndex = i;
-    } 
+        {
+            var currentOffset = Math.Floor(-_toastComponents[i].Bounds.Height + height) + i * 12;
+            _toastComponents[i].UpdateTransform(i, currentOffset, false);
+        }
+    }
 
     /// <inheritdoc />
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e) {

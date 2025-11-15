@@ -12,4 +12,5 @@ public partial class CustomToastViewProperties : UserControl, IToastViewProperti
     }
 
     public IBrush ToastBackgroundColor { get; } = new SolidColorBrush(Colors.LightCoral);
+    public IBrush ToastBorderBrushColor { get; } = new SolidColorBrush(Colors.LightCoral);
 }

@@ -23,7 +23,6 @@ internal class ToastComponentDataTemplate : IDataTemplate
         var toastComponent = new ToastComponent
         {
             DataContext = param,
-            ToastBackGround = Brushes.White
         };
 
         if (param is SimpleToastViewModel)
@@ -35,9 +34,16 @@ internal class ToastComponentDataTemplate : IDataTemplate
             if (_customToastTemplate?.Build(param) is { } customContent)
             {
                 toastComponent.ToastContent = customContent;
-                if (customContent is IToastViewProperties toastView && !Equals(toastView.ToastBackgroundColor.ToImmutable(), Brushes.Transparent))
+                if (customContent is IToastViewProperties toastView)
                 {
-                    toastComponent.ToastBackGround = toastView.ToastBackgroundColor;
+                    if (!Equals(toastView.ToastBackgroundColor.ToImmutable(), Brushes.Transparent))
+                    {
+                        toastComponent.ToastBackGround = toastView.ToastBackgroundColor;
+                    }
+                    if (!Equals(toastView.ToastBorderBrushColor.ToImmutable(), Brushes.Transparent))
+                    {
+                        toastComponent.ToastBorderBrush = toastView.ToastBorderBrushColor;
+                    }
                 }
             }
         }

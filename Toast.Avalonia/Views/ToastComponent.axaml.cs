@@ -1,6 +1,8 @@
+using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Transformation;
 
@@ -8,13 +10,23 @@ namespace ToastAvalonia.Views;
 
 internal partial class ToastComponent : UserControl
 {
+    internal event EventHandler<double>? GetToastHeightHandler;
     public static readonly StyledProperty<IBrush> ToastBackGroundProperty =
-        AvaloniaProperty.Register<ToastComponent, IBrush>(nameof(ToastBackGround));
-
+        AvaloniaProperty.Register<ToastComponent, IBrush>(nameof(ToastBackGround), Brushes.White);
+    
     public IBrush ToastBackGround
     {
         get => GetValue(ToastBackGroundProperty);
         set => SetValue(ToastBackGroundProperty, value);
+    }
+    
+    public static readonly StyledProperty<IBrush> ToastBorderBrushProperty =
+        AvaloniaProperty.Register<ToastComponent, IBrush>(nameof(ToastBorderBrush), new SolidColorBrush(Color.FromRgb(230,230,230)));
+
+    public IBrush ToastBorderBrush
+    {
+        get => GetValue(ToastBorderBrushProperty);
+        set => SetValue(ToastBorderBrushProperty, value);
     }
 
     private bool _isActive;
@@ -42,39 +54,46 @@ internal partial class ToastComponent : UserControl
     private void SetDisplayIndex(int value)
     {
         SetAndRaise(DisplayIndexProperty, ref _displayIndex, value);
-        UpdateTransform(value, false);
+        // UpdateTransform(value, false);
     }
 
-    public void OnParentHover(bool isHovered)
+    private static string ParseToTransformValue(double value)
     {
-        UpdateTransform(DisplayIndex, isHovered);
+        var nfi = new System.Globalization.NumberFormatInfo
+        {
+            NumberDecimalSeparator = "."
+        };
+        return value.ToString(nfi);
     }
 
-    private void UpdateTransform(int index, bool isHovered)
+    public void UpdateTransform(int index, double offset, bool isHovered)
     {
         if (VisualRoot is null) return;
 
+        var translateY = ParseToTransformValue(-offset);
+        Opacity = 1;
         if (isHovered)
         {
-            var translateY = -index * 70;
-
-            Opacity = 1;
             RenderTransform = TransformOperations.Parse($"translate(0px, {translateY}px) scale(1.0, 1.0)");
         }
         else
         {
-            var translateY = -index * 12;
-            var scale = (1 - index * 0.05).ToString().Replace(",", ".");
-
-            Opacity = 1;
+            var scale = ParseToTransformValue(1 - index * 0.05);
             RenderTransform = TransformOperations.Parse($"translate(0px, {translateY}px) scale({scale}, {scale})");
         }
+    }
+
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+        var height = Bounds.Height;
+        GetToastHeightHandler?.Invoke(this, height);
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
-        UpdateTransform(DisplayIndex, false);
+        UpdateTransform(DisplayIndex, 0, false);
     }
     
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
