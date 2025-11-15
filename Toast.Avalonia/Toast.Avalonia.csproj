@@ -26,16 +26,16 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="Views\Toast.axaml.cs">
-        <DependentUpon>Toast.axaml</DependentUpon>
-        <SubType>Code</SubType>
-      </Compile>
       <Compile Update="Views\ToastComponent.axaml.cs">
         <DependentUpon>ToastComponent.axaml</DependentUpon>
         <SubType>Code</SubType>
       </Compile>
       <Compile Update="Views\SimpleToastComponent.axaml.cs">
         <DependentUpon>SimpleToastComponent.axaml</DependentUpon>
+      </Compile>
+      <Compile Update="Toast.axaml.cs">
+        <DependentUpon>Toast.axaml</DependentUpon>
+        <SubType>Code</SubType>
       </Compile>
     </ItemGroup>
 </Project>

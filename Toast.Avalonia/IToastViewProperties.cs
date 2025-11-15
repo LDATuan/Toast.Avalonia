@@ -1,6 +1,6 @@
 using Avalonia.Media;
 
-namespace ToastAvalonia.Views;
+namespace ToastAvalonia;
 
 public interface IToastViewProperties
 {

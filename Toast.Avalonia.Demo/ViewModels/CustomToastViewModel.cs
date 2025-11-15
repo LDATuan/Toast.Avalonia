@@ -2,7 +2,7 @@ using ToastAvalonia;
 
 namespace Toast.Avalonia.Demo.ViewModels;
 
-public class CustomToastViewModel : IToastViewModel
+public class CustomToastViewModel : ToastComponentViewModelBase
 {
     public string Message { get; }
     public string IconPath { get; }

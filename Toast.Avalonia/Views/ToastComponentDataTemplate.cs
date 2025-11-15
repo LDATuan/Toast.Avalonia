@@ -18,7 +18,7 @@ internal class ToastComponentDataTemplate : IDataTemplate
 
     public Control? Build(object? param)
     {
-        if (param is not IToastViewModel) return null;
+        if (param is not ToastComponentViewModelBase) return null;
 
         var toastComponent = new ToastComponent
         {
@@ -54,6 +54,6 @@ internal class ToastComponentDataTemplate : IDataTemplate
 
     public bool Match(object? data)
     {
-        return data is IToastViewModel;
+        return data is ToastComponentViewModelBase;
     }
 }

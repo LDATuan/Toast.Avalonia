@@ -24,13 +24,13 @@
       <Button Click="CustomButton_OnClick">Show Custom Toast</Button>
     </StackPanel>
     
-    <toastViews:Toast>
-      <toastViews:Toast.ToastDataTemplate>
+    <toastAvalonia:Toast>
+      <toastAvalonia:Toast.ToastDataTemplate>
         <DataTemplate DataType="{x:Type vm:CustomToastViewModel}">
           <views:CustomToastViewProperties />
         </DataTemplate>
-      </toastViews:Toast.ToastDataTemplate>
-    </toastViews:Toast>
+      </toastAvalonia:Toast.ToastDataTemplate>
+    </toastAvalonia:Toast>
   </Grid>
 
 </Window>

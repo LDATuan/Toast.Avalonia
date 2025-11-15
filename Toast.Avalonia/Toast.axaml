@@ -3,8 +3,9 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:views="clr-namespace:ToastAvalonia.Views"
+             xmlns:toastAvalonia="clr-namespace:ToastAvalonia"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="250"
-             x:Class="ToastAvalonia.Views.Toast">
+             x:Class="ToastAvalonia.Toast">
   <Border
     HorizontalAlignment="Right"
     VerticalAlignment="Bottom"
@@ -12,7 +13,7 @@
     <ItemsControl x:Name="ItemsControlContainer"
                   PointerEntered="OnPointerEntered"
                   PointerExited="OnPointerExited"
-                  ItemsSource="{Binding ToastCollection, RelativeSource={RelativeSource AncestorType=views:Toast}}">
+                  ItemsSource="{Binding ToastCollection, RelativeSource={RelativeSource AncestorType=toastAvalonia:Toast}}">
 
       <ItemsControl.ItemsPanel>
         <ItemsPanelTemplate>

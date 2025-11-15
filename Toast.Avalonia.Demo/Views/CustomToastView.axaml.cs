@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Media;
-using ToastAvalonia.Views;
+using ToastAvalonia;
 
 namespace Toast.Avalonia.Demo.Views;
 

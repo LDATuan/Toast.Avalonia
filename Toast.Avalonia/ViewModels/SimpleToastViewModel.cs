@@ -2,7 +2,7 @@ using System.Windows.Input;
 
 namespace ToastAvalonia.ViewModels;
 
-internal class SimpleToastViewModel : ViewModelBase, IToastViewModel
+internal class SimpleToastViewModel : ToastComponentViewModelBase
 {
     public string Title { get; }
     public string Description { get; }

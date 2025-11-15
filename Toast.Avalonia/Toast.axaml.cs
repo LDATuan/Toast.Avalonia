@@ -1,19 +1,22 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
+using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using ToastAvalonia.ViewModels;
+using ToastAvalonia.Views;
 
-namespace ToastAvalonia.Views;
+namespace ToastAvalonia;
 
 public partial class Toast : UserControl
 {
     private static Toast? _instance;
-    internal ObservableCollection<IToastViewModel> ToastCollection { get; }
+    private bool _isHovered;
+    internal ObservableCollection<ToastComponentViewModelBase> ToastCollection { get; }
     private readonly List<ToastComponent> _toastComponents  = [];
 
     public Toast()
@@ -24,24 +27,32 @@ public partial class Toast : UserControl
 
     public static void Show(string title, string description, CallBackCommandOption? callBackCommandOption = null)
     {
-        if (_instance == null) throw new InvalidOperationException("ToastContainer is not attached to the visual tree.");
         var toast = new SimpleToastViewModel(title, description, callBackCommandOption);
-        _instance.ToastCollection.Insert(0, toast);
+        ShowCore(toast);
     }
 
-    public static void Show(IToastViewModel viewModel)
+    public static void Show(ToastComponentViewModelBase viewModel)
+    {
+        ShowCore(viewModel);
+    }
+
+    private static void ShowCore(ToastComponentViewModelBase toast)
     {
         if (_instance == null) throw new InvalidOperationException("ToastContainer is not attached to the visual tree.");
-        _instance.ToastCollection.Insert(0, viewModel);
+        _instance.ToastCollection.Insert(0, toast);
+
+        _instance.AutoDismissWithHoverSupport(toast).ConfigureAwait(false);
     }
 
     private void OnPointerEntered(object? sender, PointerEventArgs e)
     {
+        _isHovered = true;
         UpdateOnHover(true);
     }
 
     private void OnPointerExited(object? sender, PointerEventArgs e)
     {
+        _isHovered = false;
         UpdateOnHover(false);
     }
     
@@ -110,5 +121,58 @@ public partial class Toast : UserControl
     {
         get => GetValue(ToastDataTemplateProperty);
         set => SetValue(ToastDataTemplateProperty, value);
+    }
+    
+    private async Task AutoDismissWithHoverSupport(ToastComponentViewModelBase toast)
+    {
+        try
+        {
+            var remainingTime = (int)toast.CloseDuration.TotalMilliseconds;
+            const int checkInterval = 100; // Check hover state every 100ms
+            var cancellationToken = toast.DismissCancellationTokenSource;
+            while (remainingTime > 0 && !cancellationToken.IsCancellationRequested)
+            {
+                if (_isHovered)
+                {
+                    // ToastHost is hovered, pause the timer for all toasts
+                    await Task.Delay(checkInterval, cancellationToken.Token);
+                }
+                else
+                {
+                    // ToastHost is not hovered, countdown
+                    var delayTime = Math.Min(checkInterval, remainingTime);
+                    await Task.Delay(delayTime, cancellationToken.Token);
+                    remainingTime -= delayTime;
+                }
+            }
+
+            if (!cancellationToken.IsCancellationRequested)
+            {
+                await Task.Delay(410, cancellationToken.Token);
+                if (!cancellationToken.IsCancellationRequested)
+                {
+                    Dismiss(toast.Id);
+                }
+            }
+        }
+        catch (TaskCanceledException)
+        {
+            // Expected when toast is manually dismissed
+        }
+    }
+
+    private void Dismiss(Guid toastId)
+    {
+        var toast = ToastCollection.FirstOrDefault(t => t.Id == toastId);
+        if (toast == null) return;
+        var indexOfToast = ToastCollection.IndexOf(toast);
+        toast.DismissCancellationTokenSource.Cancel();
+        toast.DismissCancellationTokenSource.Dispose();
+        toast.OnDismiss?.Invoke();
+        ToastCollection.Remove(toast);
+        if (_toastComponents.ElementAt(indexOfToast) is { } toastComponent)
+        {
+            _toastComponents.Remove(toastComponent);
+        }
     }
 }
