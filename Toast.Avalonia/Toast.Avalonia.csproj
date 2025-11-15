@@ -8,15 +8,15 @@
         
         <Title>Toast.Avalonia</Title>
         <Authors>LDATuan</Authors>
-        <Description>Avalonia Dialog Host control that provides a simple way to display a dialog with information or prompt the user when information is required</Description>
+        <Description>A modern toast notification library for Avalonia applications, providing customizable and elegant notification messages with MVVM support.</Description>
         <PackageProjectUrl>https://github.com/LDATuan/Toast.Avalonia/</PackageProjectUrl>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <RepositoryUrl>https://github.com/LDATuan/Toast.Avalonia.git</RepositoryUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
-        <PackageIcon>icon.png</PackageIcon>
         <RepositoryType>Git</RepositoryType>
-        <PackageTags>c-sharp xaml multi-platform gui control mvvm dialogs avalonia avaloniaui c-sharp-library</PackageTags>
+        <PackageTags>toast toast-message sonner c-sharp xaml multi-platform gui control mvvm dialogs avalonia avaloniaui c-sharp-library </PackageTags>
         <RootNamespace>ToastAvalonia</RootNamespace>
+        <Version>11.1.0-beta</Version>
     </PropertyGroup>
 
     <ItemGroup>
@@ -37,5 +37,9 @@
         <DependentUpon>Toast.axaml</DependentUpon>
         <SubType>Code</SubType>
       </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Include="..\README.md" Pack="true" PackagePath="\"/>
     </ItemGroup>
 </Project>
