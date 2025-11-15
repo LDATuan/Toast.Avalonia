@@ -12,9 +12,29 @@ public partial class MainWindow : Window
         InitializeComponent();
     }
 
-    private void Button_OnClick(object? sender, RoutedEventArgs e)
+    private void Button_OnClick_Default(object? sender, RoutedEventArgs e)
     {
         ToastAvalonia.Toast.Show("Event has been created", $"Sunday, December {new Random().Next(1, 31)}");
+    }
+    
+    private void Button_OnClick_Info(object? sender, RoutedEventArgs e)
+    {
+        ToastAvalonia.Toast.Info("Event has been created", $"Sunday, December {new Random().Next(1, 31)}");
+    }
+    
+    private void Button_OnClick_Success(object? sender, RoutedEventArgs e)
+    {
+        ToastAvalonia.Toast.Success("Event has been created", $"Sunday, December {new Random().Next(1, 31)}");
+    }
+    
+    private void Button_OnClick_Warning(object? sender, RoutedEventArgs e)
+    {
+        ToastAvalonia.Toast.Warning("Event has been created", $"Sunday, December {new Random().Next(1, 31)}");
+    }
+    
+    private void Button_OnClick_Error(object? sender, RoutedEventArgs e)
+    {
+        ToastAvalonia.Toast.Error("Event has been created", $"Sunday, December {new Random().Next(1, 31)}");
     }
 
     private void CustomButton_OnClick(object? sender, RoutedEventArgs e)

@@ -25,9 +25,32 @@ public partial class Toast : UserControl
         InitializeComponent();
     }
 
-    public static void Show(string title, string description, CallBackCommandOption? callBackCommandOption = null)
+    public static void Show(string title, string description, CallBackCommandOption? callBackCommandOption=null, string? callbackButtonName=null)
     {
-        var toast = new SimpleToastViewModel(title, description, callBackCommandOption);
+        var toast = new SimpleToastViewModel(title, description, MessageType.None, callbackButtonName, callBackCommandOption);
+        ShowCore(toast);
+    }
+    public static void Success(string title, string description)
+    {
+        var toast = new SimpleToastViewModel(title, description, MessageType.Success);
+        ShowCore(toast);
+    }
+    
+    public static void Info(string title, string description)
+    {
+        var toast = new SimpleToastViewModel(title, description, MessageType.Info);
+        ShowCore(toast);
+    }
+    
+    public static void Warning(string title, string description)
+    {
+        var toast = new SimpleToastViewModel(title, description, MessageType.Warning);
+        ShowCore(toast);
+    }
+    
+    public static void Error(string title, string description)
+    {
+        var toast = new SimpleToastViewModel(title, description, MessageType.Error);
         ShowCore(toast);
     }
 

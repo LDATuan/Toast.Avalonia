@@ -7,7 +7,7 @@
              x:DataType="vm:SimpleToastViewModel"
              x:Class="ToastAvalonia.Views.SimpleToastComponent">
 
-    <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto">
+  <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto">
       <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Title}"
                  FontWeight="Bold" IsVisible="{Binding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                  Margin="0,0,0,4" />

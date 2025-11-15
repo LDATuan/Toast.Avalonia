@@ -1,8 +1,10 @@
 using System;
+using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Media;
 using ToastAvalonia.ViewModels;
+using ToastAvalonia.Views.Converters;
 
 namespace ToastAvalonia.Views;
 
@@ -15,7 +17,7 @@ internal class ToastComponentDataTemplate : IDataTemplate
     {
         _customToastTemplate = customToastTemplate;
     }
-
+    
     public Control? Build(object? param)
     {
         if (param is not ToastComponentViewModelBase) return null;
@@ -25,9 +27,15 @@ internal class ToastComponentDataTemplate : IDataTemplate
             DataContext = param,
         };
 
-        if (param is SimpleToastViewModel)
+        if (param is SimpleToastViewModel simpleToastViewModel)
         {
             toastComponent.ToastContent = new SimpleToastComponent();
+            var color = MessageTypeToColorConverter.ConvertToBackground(simpleToastViewModel.MessageType);
+            if (!Equals(color.ToImmutable(), Brushes.Transparent))
+            {
+                toastComponent.ToastBackGround = color;
+                toastComponent.ToastBorderBrush = color;
+            }
         }
         else
         {
