@@ -98,7 +98,7 @@ internal partial class ToastComponent : UserControl
     
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
-        RenderTransform = TransformOperations.Parse("translate(0px, 12px))");
+        RenderTransform = TransformOperations.Parse("translate(0px, 12px)");
         Opacity = 0;
         base.OnDetachedFromVisualTree(e);
     }

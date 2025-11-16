@@ -16,27 +16,13 @@
         <RepositoryType>Git</RepositoryType>
         <PackageTags>toast toast-message sonner c-sharp xaml multi-platform gui control mvvm dialogs avalonia avaloniaui c-sharp-library </PackageTags>
         <RootNamespace>ToastAvalonia</RootNamespace>
-        <Version>11.1.0-beta</Version>
+        <Version>11.1.0-beta.1</Version>
     </PropertyGroup>
 
     <ItemGroup>
         <PackageReference Include="Avalonia" Version="11.1.0"/>
         <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
         <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.1.0"/>
-    </ItemGroup>
-
-    <ItemGroup>
-      <Compile Update="Views\ToastComponent.axaml.cs">
-        <DependentUpon>ToastComponent.axaml</DependentUpon>
-        <SubType>Code</SubType>
-      </Compile>
-      <Compile Update="Views\SimpleToastComponent.axaml.cs">
-        <DependentUpon>SimpleToastComponent.axaml</DependentUpon>
-      </Compile>
-      <Compile Update="Toast.axaml.cs">
-        <DependentUpon>Toast.axaml</DependentUpon>
-        <SubType>Code</SubType>
-      </Compile>
     </ItemGroup>
 
     <ItemGroup>
