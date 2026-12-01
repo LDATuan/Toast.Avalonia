@@ -1,26 +1,53 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:Toast.Avalonia.Demo.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="100"
-             x:Class="Toast.Avalonia.Demo.Views.CustomToastViewProperties"
+             x:Class="Toast.Avalonia.Demo.Views.CustomToastView"
              x:DataType="vm:CustomToastViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.ghost">
+      <Setter Property="Background" Value="#26FFFFFF" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="10,5" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#40FFFFFF" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.ghost:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#1AFFFFFF" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+  </UserControl.Styles>
 
-  <Border
-    Padding="10">
-    <Grid ColumnDefinitions="Auto,*">
-      <TextBlock Grid.Column="0" 
-                 Text="{Binding IconPath}" 
-                 FontSize="24" 
-                 VerticalAlignment="Center"
-                 Margin="0,0,12,0"/>
-      <TextBlock Grid.Column="1" 
-                 Text="{Binding Message}" 
-                 Foreground="White" 
-                 FontSize="14"
-                 VerticalAlignment="Center"
-                 TextWrapping="Wrap"/>
+  <!--
+    Custom toasts are unstyled: the view draws the whole card. A thin light border and a neutral shadow keep
+    each card readable when toasts stack on top of each other.
+  -->
+  <Border CornerRadius="12" Padding="14" BorderThickness="1" BorderBrush="#33FFFFFF"
+          BoxShadow="0 4 12 0 #33000000">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#7C3AED" Offset="0" />
+        <GradientStop Color="#5B21B6" Offset="1" />
+      </LinearGradientBrush>
+    </Border.Background>
+
+    <Grid ColumnDefinitions="Auto,*,Auto">
+      <Border Width="36" Height="36" CornerRadius="10" Background="#26FFFFFF" VerticalAlignment="Center">
+        <TextBlock Text="{Binding Emoji}" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+
+      <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center" Spacing="2">
+        <TextBlock Text="{Binding Title}" Foreground="White" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap" />
+        <TextBlock Text="{Binding Message}" Foreground="#CCFFFFFF" FontSize="12" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <Button Grid.Column="2" Classes="ghost" Content="Got it" Command="{Binding CloseCommand}" VerticalAlignment="Center" />
     </Grid>
   </Border>
 </UserControl>

@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:internal="clr-namespace:ToastAvalonia.Internal"
+             x:Class="ToastAvalonia.Internal.DefaultToastView"
+             x:DataType="internal:ToastViewModel"
+             Classes="toast-view"
+             ClipToBounds="False"
+             Classes.rich="{Binding UseRichColors}"
+             Classes.success="{Binding IsSuccess}"
+             Classes.info="{Binding IsInfo}"
+             Classes.warning="{Binding IsWarning}"
+             Classes.error="{Binding IsError}"
+             Classes.loading="{Binding IsLoading}">
+  <Panel>
+    <Border x:Name="PART_Card">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+            Opacity="{Binding $parent[internal:ToastItem].ContentOpacity}">
+
+        <Panel Grid.Column="0" Classes="toast-icon-host" IsVisible="{Binding HasIcon}">
+          <ContentControl Content="{Binding Icon}" IsVisible="{Binding HasCustomIcon}" />
+          <Path Classes="toast-icon" Data="{DynamicResource ToastSuccessIcon}" IsVisible="{Binding ShowSuccessIcon}" />
+          <Path Classes="toast-icon" Data="{DynamicResource ToastInfoIcon}" IsVisible="{Binding ShowInfoIcon}" />
+          <Path Classes="toast-icon" Data="{DynamicResource ToastWarningIcon}" IsVisible="{Binding ShowWarningIcon}" />
+          <Path Classes="toast-icon" Data="{DynamicResource ToastErrorIcon}" IsVisible="{Binding ShowErrorIcon}" />
+          <Panel IsVisible="{Binding ShowLoadingIcon}">
+            <Ellipse Classes="toast-spinner-track" />
+            <Arc Classes="toast-spinner" StartAngle="0" SweepAngle="90">
+              <Arc.RenderTransform>
+                <RotateTransform />
+              </Arc.RenderTransform>
+            </Arc>
+          </Panel>
+        </Panel>
+
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+          <TextBlock Classes="toast-text toast-title" Text="{Binding Title}" IsVisible="{Binding HasTitle}" />
+          <TextBlock Classes="toast-text toast-description" Text="{Binding Description}" IsVisible="{Binding HasDescription}" />
+        </StackPanel>
+
+        <Button Grid.Column="2" Classes="toast-button toast-cancel"
+                Content="{Binding CancelLabel}" Command="{Binding CancelCommand}" IsVisible="{Binding HasCancel}" />
+        <Button Grid.Column="3" Classes="toast-button toast-action"
+                Content="{Binding ActionLabel}" Command="{Binding ActionCommand}" IsVisible="{Binding HasAction}" />
+      </Grid>
+    </Border>
+
+    <Button Classes="toast-button toast-close"
+            Command="{Binding CloseCommand}"
+            IsVisible="{Binding ShowCloseButton}"
+            Opacity="{Binding $parent[internal:ToastItem].ContentOpacity}">
+      <Path Classes="toast-close-glyph" Data="M18,6 L6,18 M6,6 L18,18" />
+    </Button>
+  </Panel>
+</UserControl>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!--
+      Regenerates the screenshots and demo video in docs/media from the real demo UI, rendered headlessly.
+      Usage (from the repository root; the video needs ffmpeg):
+        dotnet run -c Release (double dash)project tools/Toast.Avalonia.DocsCapture (double dash) docs/media
+      See docs/contributing.md for the exact command.
+    -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia.Headless" Version="11.1.0"/>
+        <PackageReference Include="Avalonia.Skia" Version="11.1.0"/>
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="11.1.0"/>
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="11.1.0"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Toast.Avalonia.Demo\Toast.Avalonia.Demo.csproj"/>
+    </ItemGroup>
+</Project>

@@ -4,37 +4,59 @@
         xmlns:views="clr-namespace:Toast.Avalonia.Demo.Views"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:toast="clr-namespace:ToastAvalonia;assembly=Toast.Avalonia"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+        Width="900" Height="600"
         x:Class="Toast.Avalonia.Demo.Views.MainWindow"
-        xmlns:toastAvalonia="clr-namespace:ToastAvalonia;assembly=Toast.Avalonia"
-        xmlns:toastViews="clr-namespace:ToastAvalonia.Views;assembly=Toast.Avalonia"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Toast.Avalonia.Demo">
-
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
-    </Design.DataContext>
+        Title="Toast.Avalonia">
 
   <Grid>
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
-      <Button Click="Button_OnClick_Default">Show Default Toast</Button>
-      <Button Click="Button_OnClick_Info">Show Info Toast</Button>
-      <Button Click="Button_OnClick_Success">Show Success Toast</Button>
-      <Button Click="Button_OnClick_Warning">Show Warning Toast</Button>
-      <Button Click="Button_OnClick_Error">Show Error Toast</Button>
-      <Button Click="CustomButton_OnClick">Show Custom Toast</Button>
-    </StackPanel>
-    
-    <toastAvalonia:Toast>
-      <toastAvalonia:Toast.ToastDataTemplate>
-        <DataTemplate DataType="{x:Type vm:CustomToastViewModel}">
-          <views:CustomToastViewProperties />
-        </DataTemplate>
-      </toastAvalonia:Toast.ToastDataTemplate>
-    </toastAvalonia:Toast>
-  </Grid>
+    <!-- Kept on the left so the default bottom-right toasts never cover the controls. -->
+    <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="56,0,0,0" Spacing="24" Width="430">
+      <StackPanel Spacing="4">
+        <TextBlock Text="Toast.Avalonia" FontSize="28" FontWeight="SemiBold" />
+        <TextBlock Text="An opinionated toast component for Avalonia." Opacity="0.7" />
+      </StackPanel>
 
+      <WrapPanel>
+        <WrapPanel.Styles>
+          <Style Selector="Button">
+            <Setter Property="Margin" Value="0,0,8,8" />
+          </Style>
+        </WrapPanel.Styles>
+        <Button Content="Default" Command="{Binding ShowDefaultCommand}" />
+        <Button Content="Description" Command="{Binding ShowDescriptionCommand}" />
+        <Button Content="Success" Command="{Binding ShowSuccessCommand}" />
+        <Button Content="Info" Command="{Binding ShowInfoCommand}" />
+        <Button Content="Warning" Command="{Binding ShowWarningCommand}" />
+        <Button Content="Error" Command="{Binding ShowErrorCommand}" />
+        <Button Content="Action" Command="{Binding ShowActionCommand}" />
+        <Button Content="Promise" Command="{Binding ShowPromiseCommand}" />
+        <Button Content="Custom" Command="{Binding ShowCustomCommand}" />
+        <Button Content="Dismiss all" Command="{Binding DismissAllCommand}" />
+      </WrapPanel>
+
+      <StackPanel Spacing="8">
+        <ComboBox ItemsSource="{Binding Positions}" SelectedItem="{Binding Position}" MinWidth="180" />
+        <StackPanel Orientation="Horizontal" Spacing="16">
+          <CheckBox Content="Expand" IsChecked="{Binding Expand}" />
+          <CheckBox Content="Rich colors" IsChecked="{Binding RichColors}" />
+          <CheckBox Content="Close button" IsChecked="{Binding CloseButton}" />
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+
+    <toast:Toaster Position="{Binding Position}"
+                   Expand="{Binding Expand}"
+                   RichColors="{Binding RichColors}"
+                   CloseButton="{Binding CloseButton}">
+      <toast:Toaster.DataTemplates>
+        <DataTemplate DataType="vm:CustomToastViewModel">
+          <views:CustomToastView />
+        </DataTemplate>
+      </toast:Toaster.DataTemplates>
+    </toast:Toaster>
+  </Grid>
 </Window>

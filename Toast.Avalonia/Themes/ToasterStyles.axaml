@@ -1,0 +1,271 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ToastAvalonia.Themes.ToasterStyles">
+
+  <!--
+    Colors follow Sonner. Every key can be overridden in <Toaster.Resources>, per theme if needed.
+  -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="ToastBackgroundBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ToastBorderBrush" Color="#EDEDED" />
+          <SolidColorBrush x:Key="ToastForegroundBrush" Color="#171717" />
+          <SolidColorBrush x:Key="ToastDescriptionBrush" Color="#3F3F3F" />
+          <SolidColorBrush x:Key="ToastActionBackgroundBrush" Color="#171717" />
+          <SolidColorBrush x:Key="ToastActionForegroundBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ToastCancelBackgroundBrush" Color="#14000000" />
+          <SolidColorBrush x:Key="ToastCancelForegroundBrush" Color="#171717" />
+
+          <SolidColorBrush x:Key="ToastSuccessBackgroundBrush" Color="#ECFDF3" />
+          <SolidColorBrush x:Key="ToastSuccessBorderBrush" Color="#BFFCD9" />
+          <SolidColorBrush x:Key="ToastSuccessForegroundBrush" Color="#008A2E" />
+          <SolidColorBrush x:Key="ToastInfoBackgroundBrush" Color="#F0F8FF" />
+          <SolidColorBrush x:Key="ToastInfoBorderBrush" Color="#DDE7FD" />
+          <SolidColorBrush x:Key="ToastInfoForegroundBrush" Color="#0973DC" />
+          <SolidColorBrush x:Key="ToastWarningBackgroundBrush" Color="#FFFCF0" />
+          <SolidColorBrush x:Key="ToastWarningBorderBrush" Color="#FBEEB1" />
+          <SolidColorBrush x:Key="ToastWarningForegroundBrush" Color="#DC7609" />
+          <SolidColorBrush x:Key="ToastErrorBackgroundBrush" Color="#FFF0F0" />
+          <SolidColorBrush x:Key="ToastErrorBorderBrush" Color="#FFE0E1" />
+          <SolidColorBrush x:Key="ToastErrorForegroundBrush" Color="#E60000" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="ToastBackgroundBrush" Color="#000000" />
+          <SolidColorBrush x:Key="ToastBorderBrush" Color="#333333" />
+          <SolidColorBrush x:Key="ToastForegroundBrush" Color="#FCFCFC" />
+          <SolidColorBrush x:Key="ToastDescriptionBrush" Color="#E8E8E8" />
+          <SolidColorBrush x:Key="ToastActionBackgroundBrush" Color="#FCFCFC" />
+          <SolidColorBrush x:Key="ToastActionForegroundBrush" Color="#000000" />
+          <SolidColorBrush x:Key="ToastCancelBackgroundBrush" Color="#4DFFFFFF" />
+          <SolidColorBrush x:Key="ToastCancelForegroundBrush" Color="#FCFCFC" />
+
+          <SolidColorBrush x:Key="ToastSuccessBackgroundBrush" Color="#001F0F" />
+          <SolidColorBrush x:Key="ToastSuccessBorderBrush" Color="#003D1C" />
+          <SolidColorBrush x:Key="ToastSuccessForegroundBrush" Color="#59F3A6" />
+          <SolidColorBrush x:Key="ToastInfoBackgroundBrush" Color="#000D1F" />
+          <SolidColorBrush x:Key="ToastInfoBorderBrush" Color="#182039" />
+          <SolidColorBrush x:Key="ToastInfoForegroundBrush" Color="#5896F3" />
+          <SolidColorBrush x:Key="ToastWarningBackgroundBrush" Color="#1D1F00" />
+          <SolidColorBrush x:Key="ToastWarningBorderBrush" Color="#3D3D00" />
+          <SolidColorBrush x:Key="ToastWarningForegroundBrush" Color="#F3CF58" />
+          <SolidColorBrush x:Key="ToastErrorBackgroundBrush" Color="#2D0607" />
+          <SolidColorBrush x:Key="ToastErrorBorderBrush" Color="#4D0408" />
+          <SolidColorBrush x:Key="ToastErrorForegroundBrush" Color="#FF9EA1" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+
+      <!-- Heroicons (MIT), 20px solid set. -->
+      <StreamGeometry x:Key="ToastSuccessIcon">M10,18 A8,8 0 1 0 10,2 A8,8 0 0 0 10,18 Z M13.857,8.191 A0.75,0.75 0 0 0 12.643,7.309 L9.16,12.099 L7.28,10.219 A0.75,0.75 0 1 0 6.22,11.28 L8.72,13.78 A0.75,0.75 0 0 0 9.857,13.691 L13.857,8.191 Z</StreamGeometry>
+      <StreamGeometry x:Key="ToastInfoIcon">M18,10 A8,8 0 1 1 2,10 A8,8 0 0 1 18,10 Z M11,6 A1,1 0 1 1 9,6 A1,1 0 0 1 11,6 Z M9,9 A0.75,0.75 0 0 0 9,10.5 L9.253,10.5 A0.25,0.25 0 0 1 9.497,10.804 L9.038,12.87 A1.75,1.75 0 0 0 10.747,15 L11,15 A0.75,0.75 0 0 0 11,13.5 L10.747,13.5 A0.25,0.25 0 0 1 10.503,13.196 L10.962,11.13 A1.75,1.75 0 0 0 9.253,9 L9,9 Z</StreamGeometry>
+      <StreamGeometry x:Key="ToastWarningIcon">M8.485,2.495 C9.158,1.328 10.842,1.328 11.515,2.495 L17.795,13.37 C18.468,14.537 17.625,15.995 16.279,15.995 L3.72,15.995 C2.373,15.995 1.531,14.537 2.205,13.37 L8.485,2.495 Z M10,5 A0.75,0.75 0 0 1 10.75,5.75 L10.75,9.25 A0.75,0.75 0 0 1 9.25,9.25 L9.25,5.75 A0.75,0.75 0 0 1 10,5 Z M10,14 A1,1 0 1 0 10,12 A1,1 0 0 0 10,14 Z</StreamGeometry>
+      <StreamGeometry x:Key="ToastErrorIcon">M18,10 A8,8 0 1 1 2,10 A8,8 0 0 1 18,10 Z M10,5 A0.75,0.75 0 0 1 10.75,5.75 L10.75,10.25 A0.75,0.75 0 0 1 9.25,10.25 L9.25,5.75 A0.75,0.75 0 0 1 10,5 Z M10,15 A1,1 0 1 0 10,13 A1,1 0 0 0 10,15 Z</StreamGeometry>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!--
+    Custom toasts: app themes (Fluent, Simple) clip every UserControl to its bounds, which cuts a custom card's
+    shadow into a pale rectangle. This style outranks the theme but not a value set on the view itself.
+  -->
+  <Style Selector="ContentControl.toast-custom">
+    <Setter Property="ClipToBounds" Value="False" />
+  </Style>
+  <Style Selector="ContentControl.toast-custom > :is(Control)">
+    <Setter Property="ClipToBounds" Value="False" />
+  </Style>
+
+  <!-- Card -->
+  <Style Selector=":is(UserControl).toast-view">
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector=".toast-view Border#PART_Card">
+    <Setter Property="Background" Value="{DynamicResource ToastBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ToastBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="BoxShadow" Value="0 4 12 0 #1A000000" />
+  </Style>
+
+  <!-- Text -->
+  <Style Selector=".toast-view TextBlock.toast-text">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector=".toast-view TextBlock.toast-title">
+    <Setter Property="Foreground" Value="{DynamicResource ToastForegroundBrush}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="LineHeight" Value="19.5" />
+  </Style>
+  <Style Selector=".toast-view TextBlock.toast-description">
+    <Setter Property="Foreground" Value="{DynamicResource ToastDescriptionBrush}" />
+    <Setter Property="LineHeight" Value="18.2" />
+  </Style>
+
+  <!-- Icons -->
+  <Style Selector=".toast-view Panel.toast-icon-host">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="Margin" Value="0,0,8,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector=".toast-view Path.toast-icon">
+    <Setter Property="Fill" Value="{DynamicResource ToastForegroundBrush}" />
+    <Setter Property="Stretch" Value="Uniform" />
+  </Style>
+  <Style Selector=".toast-view Ellipse.toast-spinner-track">
+    <Setter Property="Stroke" Value="{DynamicResource ToastBorderBrush}" />
+    <Setter Property="StrokeThickness" Value="2" />
+  </Style>
+  <Style Selector=".toast-view Arc.toast-spinner">
+    <Setter Property="Stroke" Value="{DynamicResource ToastForegroundBrush}" />
+    <Setter Property="StrokeThickness" Value="2" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+  </Style>
+  <!-- Only loading toasts spin, so hidden spinners cost nothing. -->
+  <Style Selector=".toast-view.loading Arc.toast-spinner">
+    <Style.Animations>
+      <Animation Duration="0:0:0.8" IterationCount="Infinite">
+        <KeyFrame Cue="0%">
+          <Setter Property="RotateTransform.Angle" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="RotateTransform.Angle" Value="360" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- Buttons: a self-contained template, so the app theme (Fluent, Simple…) does not leak in. -->
+  <Style Selector=".toast-view Button.toast-button">
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="Button">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=".toast-view Button.toast-button:pointerover">
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+  <Style Selector=".toast-view Button.toast-action, .toast-view Button.toast-cancel">
+    <Setter Property="Height" Value="24" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="Margin" Value="8,0,0,0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector=".toast-view Button.toast-action">
+    <Setter Property="Background" Value="{DynamicResource ToastActionBackgroundBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource ToastActionForegroundBrush}" />
+  </Style>
+  <Style Selector=".toast-view Button.toast-cancel">
+    <Setter Property="Background" Value="{DynamicResource ToastCancelBackgroundBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource ToastCancelForegroundBrush}" />
+  </Style>
+  <Style Selector=".toast-view Button.toast-close">
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="Padding" Value="5" />
+    <Setter Property="Margin" Value="-7,-7,0,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource ToastBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ToastBorderBrush}" />
+  </Style>
+  <Style Selector=".toast-view Path.toast-close-glyph">
+    <Setter Property="Stroke" Value="{DynamicResource ToastForegroundBrush}" />
+    <Setter Property="StrokeThickness" Value="1.5" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="Stretch" Value="Uniform" />
+  </Style>
+
+  <!-- Rich colors: tint the card, text, icon and close button by type. -->
+  <Style Selector=".toast-view.rich.success Border#PART_Card">
+    <Setter Property="Background" Value="{DynamicResource ToastSuccessBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ToastSuccessBorderBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.success TextBlock.toast-text">
+    <Setter Property="Foreground" Value="{DynamicResource ToastSuccessForegroundBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.success Path.toast-icon">
+    <Setter Property="Fill" Value="{DynamicResource ToastSuccessForegroundBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.success Button.toast-close">
+    <Setter Property="Background" Value="{DynamicResource ToastSuccessBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ToastSuccessBorderBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.success Path.toast-close-glyph">
+    <Setter Property="Stroke" Value="{DynamicResource ToastSuccessForegroundBrush}" />
+  </Style>
+
+  <Style Selector=".toast-view.rich.info Border#PART_Card">
+    <Setter Property="Background" Value="{DynamicResource ToastInfoBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ToastInfoBorderBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.info TextBlock.toast-text">
+    <Setter Property="Foreground" Value="{DynamicResource ToastInfoForegroundBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.info Path.toast-icon">
+    <Setter Property="Fill" Value="{DynamicResource ToastInfoForegroundBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.info Button.toast-close">
+    <Setter Property="Background" Value="{DynamicResource ToastInfoBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ToastInfoBorderBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.info Path.toast-close-glyph">
+    <Setter Property="Stroke" Value="{DynamicResource ToastInfoForegroundBrush}" />
+  </Style>
+
+  <Style Selector=".toast-view.rich.warning Border#PART_Card">
+    <Setter Property="Background" Value="{DynamicResource ToastWarningBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ToastWarningBorderBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.warning TextBlock.toast-text">
+    <Setter Property="Foreground" Value="{DynamicResource ToastWarningForegroundBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.warning Path.toast-icon">
+    <Setter Property="Fill" Value="{DynamicResource ToastWarningForegroundBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.warning Button.toast-close">
+    <Setter Property="Background" Value="{DynamicResource ToastWarningBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ToastWarningBorderBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.warning Path.toast-close-glyph">
+    <Setter Property="Stroke" Value="{DynamicResource ToastWarningForegroundBrush}" />
+  </Style>
+
+  <Style Selector=".toast-view.rich.error Border#PART_Card">
+    <Setter Property="Background" Value="{DynamicResource ToastErrorBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ToastErrorBorderBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.error TextBlock.toast-text">
+    <Setter Property="Foreground" Value="{DynamicResource ToastErrorForegroundBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.error Path.toast-icon">
+    <Setter Property="Fill" Value="{DynamicResource ToastErrorForegroundBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.error Button.toast-close">
+    <Setter Property="Background" Value="{DynamicResource ToastErrorBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ToastErrorBorderBrush}" />
+  </Style>
+  <Style Selector=".toast-view.rich.error Path.toast-close-glyph">
+    <Setter Property="Stroke" Value="{DynamicResource ToastErrorForegroundBrush}" />
+  </Style>
+</Styles>

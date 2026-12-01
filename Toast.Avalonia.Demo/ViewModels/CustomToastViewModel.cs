@@ -1,15 +1,17 @@
+using CommunityToolkit.Mvvm.Input;
 using ToastAvalonia;
 
 namespace Toast.Avalonia.Demo.ViewModels;
 
-public class CustomToastViewModel : ToastComponentViewModelBase
+/// <summary>Content for a custom toast. It gets its own id, so it can close itself.</summary>
+public partial class CustomToastViewModel(string toastId, IToastService toasts, string title, string message, string emoji)
 {
-    public string Message { get; }
-    public string IconPath { get; }
+    public string Title { get; } = title;
 
-    public CustomToastViewModel(string message, string iconPath = "🎉")
-    {
-        Message = message;
-        IconPath = iconPath;
-    }
+    public string Message { get; } = message;
+
+    public string Emoji { get; } = emoji;
+
+    [RelayCommand]
+    private void Close() => toasts.Dismiss(toastId);
 }
