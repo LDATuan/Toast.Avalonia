@@ -211,7 +211,10 @@ internal sealed class Stage
     public void Screenshot(string path)
     {
         Settle();
+        // Avalonia 12 marks Save(path) obsolete, but its replacement does not exist in 11 and this tool builds on both.
+#pragma warning disable CS0618
         _window.CaptureRenderedFrame()!.Save(path);
+#pragma warning restore CS0618
         Console.WriteLine($"  {System.IO.Path.GetFileName(path)}");
     }
 

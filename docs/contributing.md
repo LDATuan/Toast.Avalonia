@@ -3,7 +3,7 @@
 ## Build and test
 
 ```bash
-dotnet build Toast.Avalonia.sln
+dotnet build Toast.Avalonia.slnx
 dotnet test Toast.Avalonia.Tests
 ```
 
@@ -54,3 +54,43 @@ dotnet run -c Release --project tools/Toast.Avalonia.DocsCapture -- docs/media
 Pass `screenshots` or `video` as a second argument to generate only one of them. The video and the GIF need
 [ffmpeg](https://ffmpeg.org) on the `PATH`. The tour itself (where the cursor goes, the captions) is scripted in
 `tools/Toast.Avalonia.DocsCapture/Program.cs`.
+
+## Continuous integration
+
+[`ci.yml`](../.github/workflows/ci.yml) runs on every push and pull request to `master`. It restores, builds, tests
+and packs both lines (Avalonia 11.1.0 and 12.2.1) on .NET 8 and .NET 10, and keeps the packages as build artifacts.
+
+## Releasing
+
+[`publish.yml`](../.github/workflows/publish.yml) publishes to NuGet when a tag named after an Avalonia version is
+pushed. The tag decides both the Avalonia version the package is built against and the package version.
+
+### One-time setup
+
+1. On nuget.org, create an API key with the **Push** scope for the `Toast.Avalonia` package.
+2. Store it as a repository secret named `NUGET_API_KEY`:
+
+   ```bash
+   gh secret set NUGET_API_KEY
+   ```
+
+3. Optional: the job runs in a GitHub environment named `nuget`. Add required reviewers to it (Settings →
+   Environments) if releases should wait for an approval.
+
+### Publish a release
+
+```bash
+git tag v11.1.0
+git push origin v11.1.0
+```
+
+The workflow checks that Avalonia 11.1.0 exists, runs the tests, packs `Toast.Avalonia.11.1.0.nupkg` with its
+symbol package, pushes both to NuGet, and creates a GitHub release with the packages attached. To release both lines,
+push one tag per line (for example `v11.1.0` and `v12.2.1`).
+
+Pushing a version that is already on NuGet is skipped rather than failing.
+
+### Try it without publishing
+
+Run **Publish** from the Actions tab, enter a version such as `12.2.1`, and keep **dry-run** checked. It builds,
+tests and packs, and uploads the packages as an artifact, without pushing anything.

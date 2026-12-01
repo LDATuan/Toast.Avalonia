@@ -1,0 +1,132 @@
+# Publishes Toast.Avalonia to NuGet.
+#
+# Push a tag named after the Avalonia version to release that line:
+#   git tag v11.1.0 && git push origin v11.1.0   →  Toast.Avalonia 11.1.0 (Avalonia 11.1.0)
+#   git tag v12.2.1 && git push origin v12.2.1   →  Toast.Avalonia 12.2.1 (Avalonia 12.2.1)
+# Or run it by hand from the Actions tab (dry run by default).
+#
+# Needs a repository secret NUGET_API_KEY. See docs/contributing.md.
+name: Publish
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Avalonia version to build against. The package gets the same version (e.g. 11.1.0 or 12.2.1).
+        required: true
+        type: string
+      dry-run:
+        description: Build, test and pack only. Do not push to NuGet.
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write # create the GitHub release
+
+concurrency:
+  group: publish-${{ github.event_name == 'push' && github.ref_name || inputs.version }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  publish:
+    name: Publish ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
+    runs-on: ubuntu-latest
+    environment: nuget # add required reviewers to this environment to gate releases
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            VERSION="$INPUT_VERSION"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::'$VERSION' is not a version like 11.1.0."
+            exit 1
+          fi
+
+          # The package version is the Avalonia version it is built against, so that version must exist.
+          STATUS=$(curl -s -o /dev/null -w '%{http_code}' "https://api.nuget.org/v3-flatcontainer/avalonia/$VERSION/avalonia.nuspec")
+          if [ "$STATUS" != "200" ]; then
+            echo "::error::Avalonia $VERSION is not on NuGet. Tag the Avalonia version this release targets."
+            exit 1
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Publishing Toast.Avalonia $VERSION against Avalonia $VERSION"
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore Toast.Avalonia.slnx -p:AvaloniaVersion=${{ steps.version.outputs.version }}
+
+      - name: Build
+        run: dotnet build Toast.Avalonia.slnx -c Release --no-restore -p:AvaloniaVersion=${{ steps.version.outputs.version }} -p:ContinuousIntegrationBuild=true
+
+      - name: Test
+        run: dotnet test Toast.Avalonia.Tests -c Release --no-build -p:AvaloniaVersion=${{ steps.version.outputs.version }}
+
+      - name: Pack
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          dotnet pack Toast.Avalonia -c Release --no-build -o artifacts -p:AvaloniaVersion="$VERSION"
+          test -f "artifacts/Toast.Avalonia.$VERSION.nupkg"
+          test -f "artifacts/Toast.Avalonia.$VERSION.snupkg"
+          ls -l artifacts
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages-${{ steps.version.outputs.version }}
+          path: artifacts/
+          if-no-files-found: error
+
+      - name: Push to NuGet
+        if: github.event_name == 'push' || !inputs.dry-run
+        shell: bash
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [ -z "$NUGET_API_KEY" ]; then
+            echo "::error::Add a repository secret named NUGET_API_KEY (see docs/contributing.md)."
+            exit 1
+          fi
+          # The matching .snupkg is pushed to the symbol server alongside the .nupkg.
+          dotnet nuget push "artifacts/Toast.Avalonia.$VERSION.nupkg" \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
+
+      - name: Create GitHub release
+        if: github.event_name == 'push'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artifacts/* \
+            --title "Toast.Avalonia $VERSION" \
+            --notes "For Avalonia $VERSION. Install with \`dotnet add package Toast.Avalonia --version $VERSION\`." \
+            --generate-notes \
+            --verify-tag

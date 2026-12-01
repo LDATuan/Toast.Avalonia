@@ -20,6 +20,12 @@
         <PackageTags>toast toast-message sonner notification avalonia avaloniaui mvvm dependency-injection</PackageTags>
         <RootNamespace>ToastAvalonia</RootNamespace>
         <Version Condition="'$(Version)' == ''">$(AvaloniaVersion)</Version>
+
+        <!-- Debugging into the package: symbols on nuget.org's symbol server, sources linked to GitHub. -->
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
     </PropertyGroup>
 
     <ItemGroup>

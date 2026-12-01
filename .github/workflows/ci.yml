@@ -1,0 +1,57 @@
+# Builds, tests and packs both package lines on every push and pull request.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    name: Avalonia ${{ matrix.avalonia }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # One entry per package line; see Directory.Build.props.
+        avalonia: ['11.1.0', '12.2.1']
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore Toast.Avalonia.slnx -p:AvaloniaVersion=${{ matrix.avalonia }}
+
+      - name: Build
+        run: dotnet build Toast.Avalonia.slnx -c Release --no-restore -p:AvaloniaVersion=${{ matrix.avalonia }} -p:ContinuousIntegrationBuild=true
+
+      - name: Test
+        run: dotnet test Toast.Avalonia.Tests -c Release --no-build -p:AvaloniaVersion=${{ matrix.avalonia }}
+
+      - name: Pack
+        run: dotnet pack Toast.Avalonia -c Release --no-build -o artifacts -p:AvaloniaVersion=${{ matrix.avalonia }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages-avalonia-${{ matrix.avalonia }}
+          path: artifacts/
+          if-no-files-found: error

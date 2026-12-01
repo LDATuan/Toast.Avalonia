@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="Toast.Avalonia/Toast.Avalonia.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="Toast.Avalonia.Demo/Toast.Avalonia.Demo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="Toast.Avalonia.Tests/Toast.Avalonia.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Toast.Avalonia.DocsCapture/Toast.Avalonia.DocsCapture.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="README.md" />
+    <File Path=".github/workflows/ci.yml" />
+    <File Path=".github/workflows/publish.yml" />
+  </Folder>
+</Solution>
