@@ -5,7 +5,9 @@
 #   git tag v12.2.1 && git push origin v12.2.1   →  Toast.Avalonia 12.2.1 (Avalonia 12.2.1)
 # Or run it by hand from the Actions tab (dry run by default).
 #
-# Needs a repository secret NUGET_API_KEY. See docs/contributing.md.
+# Authenticates with NuGet Trusted Publishing: no stored API key. GitHub issues an OIDC token for this run and
+# NuGet/login trades it for a short-lived key. Needs a trusted publishing policy on nuget.org for this repository
+# and workflow, and a repository secret NUGET_USER with the nuget.org username. See docs/contributing.md.
 name: Publish
 
 on:
@@ -25,6 +27,7 @@ on:
 
 permissions:
   contents: write # create the GitHub release
+  id-token: write # request the OIDC token that NuGet Trusted Publishing exchanges for an API key
 
 concurrency:
   group: publish-${{ github.event_name == 'push' && github.ref_name || inputs.version }}
@@ -101,17 +104,21 @@ jobs:
           path: artifacts/
           if-no-files-found: error
 
+      - name: Log in to NuGet (Trusted Publishing)
+        id: nuget-login
+        if: github.event_name == 'push' || !inputs.dry-run
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Push to NuGet
         if: github.event_name == 'push' || !inputs.dry-run
         shell: bash
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          if [ -z "$NUGET_API_KEY" ]; then
-            echo "::error::Add a repository secret named NUGET_API_KEY (see docs/contributing.md)."
-            exit 1
-          fi
+          # The key is short-lived and scoped by the trusted publishing policy.
           # The matching .snupkg is pushed to the symbol server alongside the .nupkg.
           dotnet nuget push "artifacts/Toast.Avalonia.$VERSION.nupkg" \
             --api-key "$NUGET_API_KEY" \

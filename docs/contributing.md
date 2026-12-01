@@ -67,15 +67,26 @@ pushed. The tag decides both the Avalonia version the package is built against a
 
 ### One-time setup
 
-1. On nuget.org, create an API key with the **Push** scope for the `Toast.Avalonia` package.
-2. Store it as a repository secret named `NUGET_API_KEY`:
+Publishing uses [NuGet Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing): no API key
+is stored in the repository. Each run gets an OIDC token from GitHub, which `NuGet/login` exchanges for a short-lived
+NuGet API key.
+
+1. On nuget.org, open your account's **Trusted Publishing** page and add a policy:
+   - Repository owner: `LDATuan`
+   - Repository: `Toast.Avalonia`
+   - Workflow file: `publish.yml`
+   - Environment: leave empty (the job runs in the `nuget` environment, which any policy without one accepts)
+2. Store your nuget.org **username** (your profile name, not your email) as a repository secret:
 
    ```bash
-   gh secret set NUGET_API_KEY
+   gh secret set NUGET_USER
    ```
 
-3. Optional: the job runs in a GitHub environment named `nuget`. Add required reviewers to it (Settings →
-   Environments) if releases should wait for an approval.
+3. Optional: add required reviewers to the `nuget` environment (Settings → Environments) if releases should wait for
+   an approval.
+
+For a private repository, nuget.org activates a new policy for 7 days. The first successful publish within that time
+makes it permanent. If it lapses, use **Activate for 7 days** on the policy and publish again.
 
 ### Publish a release
 
@@ -85,7 +96,7 @@ git push origin v11.1.0
 ```
 
 The workflow checks that Avalonia 11.1.0 exists, runs the tests, packs `Toast.Avalonia.11.1.0.nupkg` with its
-symbol package, pushes both to NuGet, and creates a GitHub release with the packages attached. To release both lines,
+symbol package, pushes both to NuGet through Trusted Publishing, and creates a GitHub release with the packages attached. To release both lines,
 push one tag per line (for example `v11.1.0` and `v12.2.1`).
 
 Pushing a version that is already on NuGet is skipped rather than failing.
