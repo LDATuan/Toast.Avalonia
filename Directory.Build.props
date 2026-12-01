@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    Which Avalonia line to build against. The package version follows it, so one codebase ships:
+      dotnet pack Toast.Avalonia -c Release                              → Toast.Avalonia 11.1.0 (netstandard2.0, net8.0, net10.0)
+      dotnet pack Toast.Avalonia -c Release -p:AvaloniaVersion=12.2.1    → Toast.Avalonia 12.2.1 (net8.0, net10.0)
+  -->
+  <PropertyGroup>
+    <AvaloniaVersion Condition="'$(AvaloniaVersion)' == ''">11.1.0</AvaloniaVersion>
+    <AvaloniaMajor>$(AvaloniaVersion.Substring(0, $(AvaloniaVersion.IndexOf('.'))))</AvaloniaMajor>
+  </PropertyGroup>
+</Project>

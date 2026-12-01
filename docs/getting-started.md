@@ -8,7 +8,15 @@
 dotnet add package Toast.Avalonia
 ```
 
-Requires Avalonia 11.1 or later. The package targets .NET Standard 2.0.
+The package version follows Avalonia's, so pick the one that matches your app:
+
+| Your app uses | Install | Targets |
+|---|---|---|
+| Avalonia 11.1 or later 11.x | `dotnet add package Toast.Avalonia --version 11.1.0` | .NET Standard 2.0, .NET 8, .NET 10 |
+| Avalonia 12.2.1 or later 12.x | `dotnet add package Toast.Avalonia --version 12.2.1` | .NET 8, .NET 10 |
+
+Both are built from the same source and behave the same. Avalonia 12 no longer supports .NET Standard, so the
+12.x package targets .NET 8 and .NET 10 only.
 
 ## 2. Add a `Toaster` to your window
 

@@ -1,6 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <TargetFramework>netstandard2.0</TargetFramework>
+        <!-- Avalonia 12 dropped .NET Standard; see Directory.Build.props for the Avalonia line being built. -->
+        <TargetFrameworks Condition="'$(AvaloniaMajor)' == '11'">netstandard2.0;net8.0;net10.0</TargetFrameworks>
+        <TargetFrameworks Condition="'$(AvaloniaMajor)' != '11'">net8.0;net10.0</TargetFrameworks>
         <LangVersion>12</LangVersion>
         <Nullable>enable</Nullable>
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
@@ -17,11 +19,11 @@
         <RepositoryType>Git</RepositoryType>
         <PackageTags>toast toast-message sonner notification avalonia avaloniaui mvvm dependency-injection</PackageTags>
         <RootNamespace>ToastAvalonia</RootNamespace>
-        <Version>11.1.0</Version>
+        <Version Condition="'$(Version)' == ''">$(AvaloniaVersion)</Version>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Avalonia" Version="11.1.0"/>
+        <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)"/>
         <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0"/>
     </ItemGroup>
 

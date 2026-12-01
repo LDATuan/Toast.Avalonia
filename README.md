@@ -20,6 +20,13 @@ An opinionated toast component for Avalonia, modelled on [Sonner](https://sonner
 dotnet add package Toast.Avalonia
 ```
 
+Pick the version that matches your Avalonia major version:
+
+| Your app uses | Install | Targets |
+|---|---|---|
+| Avalonia 11.1 or later 11.x | `Toast.Avalonia` 11.1.0 | .NET Standard 2.0, .NET 8, .NET 10 |
+| Avalonia 12.2.1 or later 12.x | `Toast.Avalonia` 12.2.1 | .NET 8, .NET 10 |
+
 ## Quick start
 
 **1. Add a `Toaster`** last in your window's root `Grid`:
@@ -89,11 +96,6 @@ toasts.Dismiss();
 | [Architecture](https://github.com/LDATuan/Toast.Avalonia/blob/master/docs/architecture.md) | Design, dependency injection, threading, testing |
 | [Migration](https://github.com/LDATuan/Toast.Avalonia/blob/master/docs/migration.md) | Upgrading from `11.1.0-beta.1` to `11.1.0` |
 | [Contributing](https://github.com/LDATuan/Toast.Avalonia/blob/master/docs/contributing.md) | Build, test, regenerate the screenshots and video |
-
-## Requirements
-
-- Avalonia 11.1.0 or later
-- .NET Standard 2.0 or later
 
 ## License
 
